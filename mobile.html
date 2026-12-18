@@ -1,0 +1,347 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="icon" type="image/png" href="inspira icon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inspira | Talleres Mobile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0D1619;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-dark);
+            color: #ECEFF1;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            transition: background-color 0.8s ease;
+        }
+
+        .mobile-container {
+            width: 100%;
+            max-width: 400px;
+            height: 750px;
+            background: rgba(27, 44, 51, 0.85);
+            border-radius: 36px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 12px solid #263D45;
+            position: relative;
+            transition: background-color 0.8s ease;
+        }
+
+        /* Parte superior: Carrusel con contenedor flexible estricto para asegurar centrado absoluto */
+        .wheel-section-mobile {
+            width: 100%;
+            height: 240px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: rgba(13, 22, 25, 0.3);
+        }
+
+        .logos-track {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-item {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+            border: 3px solid rgba(255,255,255,0.4);
+            background: #1B2C33;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            opacity: 0;
+            transform: scale(0.6) translateX(0);
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            left: calc(50% - 75px);
+            top: calc(50% - 75px);
+        }
+
+        .logo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Posiciones exactas del carrusel por desplazamiento translateX */
+        .logo-item.active {
+            opacity: 1;
+            transform: scale(1) translateX(0);
+            z-index: 3;
+            pointer-events: auto;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.6);
+            border-color: #FFD54F;
+        }
+
+        .logo-item.prev {
+            opacity: 0.6;
+            transform: scale(0.75) translateX(-115px);
+            z-index: 2;
+        }
+
+        .logo-item.next {
+            opacity: 0.6;
+            transform: scale(0.75) translateX(115px);
+            z-index: 2;
+        }
+
+        .logo-item.hidden {
+            opacity: 0;
+            transform: scale(0.5) translateX(0);
+            z-index: 1;
+        }
+
+        /* Parte inferior: Contenido textual y botones */
+        .content-section-mobile {
+            flex: 1;
+            padding: 30px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: center;
+            position: relative;
+        }
+
+        .slide-content {
+            transition: all 0.4s ease-in-out;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .slide-content.animating {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .taller-title {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 24px;
+            color: var(--white);
+            margin-bottom: 12px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .taller-desc {
+            font-size: 15px;
+            color: #CFD8DC;
+            margin-bottom: 18px;
+            line-height: 1.6;
+        }
+
+        .taller-garantia {
+            font-size: 13px;
+            color: #FFD54F;
+            margin-bottom: 24px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-buy {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: #ffffff;
+            color: #0D1619;
+            padding: 14px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-buy:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255,255,255,0.3);
+        }
+
+        /* Controles de navegación inferiores */
+        .nav-controls-mobile {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 10px;
+        }
+
+        .nav-btn {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: rgba(13, 22, 25, 0.6);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .nav-btn:hover {
+            background: var(--white);
+            color: #0D1619;
+            border-color: var(--white);
+            transform: scale(1.05);
+        }
+
+        .slide-indicators {
+            display: flex;
+            gap: 6px;
+        }
+
+        .indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .indicator.active {
+            background: #FFD54F;
+            width: 20px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body id="bodyBg">
+
+    <div class="mobile-container" id="containerCard">
+        <!-- Carrusel superior perfectamente centrado -->
+        <div class="wheel-section-mobile">
+            <div class="logos-track" id="logosTrack">
+                <div class="logo-item active" data-index="0"><img src="coherencia.png" alt="Coherencia"></div>
+                <div class="logo-item next" data-index="1"><img src="creencias.png" alt="Creencias Limitantes"></div>
+                <div class="logo-item hidden" data-index="2"><img src="gratitud.png" alt="Gratitud"></div>
+                <div class="logo-item prev" data-index="3"><img src="procrastinar.png" alt="Procrastinar"></div>
+            </div>
+        </div>
+
+        <!-- Contenido y Controles -->
+        <div class="content-section-mobile">
+            <div class="slide-content" id="slideContent">
+                <h2 class="taller-title" id="tallerTitle">COHERENCIA</h2>
+                <p class="taller-desc" id="tallerDesc">Aprende a alinear lo que piensas, sientes y haces para vivir en armonía y sin contradicciones internas con el método Inspira.</p>
+                <div class="taller-garantia" id="tallerGarantia">
+                    <i class="fa-solid fa-shield-halved"></i> Garantía de satisfacción de 7 días
+                </div>
+                <a href="https://hotmart.com/es/marketplace/productos/pilar-coherencia/W93767528D" id="tallerBtn" target="_blank" class="btn-buy">
+                    <span>ACCEDER AL TALLER</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="nav-controls-mobile">
+                <button class="nav-btn" onclick="prevSlide()"><i class="fa-solid fa-chevron-left"></i></button>
+                <div class="slide-indicators" id="indicators">
+                    <div class="indicator active"></div>
+                    <div class="indicator"></div>
+                    <div class="indicator"></div>
+                    <div class="indicator"></div>
+                </div>
+                <button class="nav-btn" onclick="nextSlide()"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const talleres = [
+            { titulo: "COHERENCIA", desc: "Aprende a alinear lo que piensas, sientes y haces para vivir en armonía y sin contradicciones internas.", link: "https://hotmart.com/es/marketplace/productos/pilar-coherencia/W93767528D", bgColor: "#88B0C0" },
+            { titulo: "CREENCIAS LIMITANTES", desc: "Identifica y desarraiga los patrones mentales inconscientes que te frenan y bloquean tu abundancia.", link: "https://hotmart.com/es/marketplace/productos/pilar-creencias-limitantes/E93776743Y", bgColor: "#90B8A8" },
+            { titulo: "GRATITUD", desc: "Transforma tu perspectiva diaria y eleva tu vibración a través de un sistema estructurado de agradecimiento.", link: "https://hotmart.com/es/marketplace/productos/gratitud-en-accion/R93766070U", bgColor: "#7FA8BE" },
+            { titulo: "PROCRASTINAR", desc: "Herramientas prácticas basadas en neurociencias para dejar de postergar tus metas y tomar acción masiva.", link: "https://hotmart.com/es/marketplace/productos/hagsxd-superando-la-procrastinacion-o079z/I93980125H", bgColor: "#80B3A8" }
+        ];
+
+        let currentIndex = 0;
+        const slideContent = document.getElementById('slideContent');
+        const tallerTitle = document.getElementById('tallerTitle');
+        const tallerDesc = document.getElementById('tallerDesc');
+        const tallerGarantia = document.getElementById('tallerGarantia');
+        const tallerBtn = document.getElementById('tallerBtn');
+        const containerCard = document.getElementById('containerCard');
+        const indicators = document.querySelectorAll('.indicator');
+        const logoItems = document.querySelectorAll('.logo-item');
+
+        function updateLogos() {
+            logoItems.forEach((item, idx) => {
+                item.className = 'logo-item';
+                
+                let diff = (idx - currentIndex + talleres.length) % talleres.length;
+                
+                if (diff === 0) {
+                    item.classList.add('active');
+                } else if (diff === 1) {
+                    item.classList.add('next');
+                } else if (diff === 3) {
+                    item.classList.add('prev');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+        }
+
+        function updateSlide() {
+            slideContent.classList.add('animating');
+            containerCard.style.backgroundColor = talleres[currentIndex].bgColor;
+            updateLogos();
+
+            indicators.forEach((ind, idx) => {
+                ind.classList.toggle('active', idx === currentIndex);
+            });
+
+            setTimeout(() => {
+                tallerTitle.innerText = talleres[currentIndex].titulo;
+                tallerDesc.innerText = talleres[currentIndex].desc;
+                tallerGarantia.innerHTML = `<i class="fa-solid fa-shield-halved"></i> Garantía de satisfacción de 7 días`;
+                tallerBtn.href = talleres[currentIndex].link;
+                slideContent.classList.remove('animating');
+            }, 300);
+        }
+
+        function nextSlide() { currentIndex = (currentIndex + 1) % talleres.length; updateSlide(); }
+        function prevSlide() { currentIndex = (currentIndex - 1 + talleres.length) % talleres.length; updateSlide(); }
+    </script>
+</body>
+</html>
+

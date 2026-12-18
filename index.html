@@ -1,0 +1,257 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="icon" type="image/png" href="inspira icon.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inspira | Talleres</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-dark: #0D1619;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-dark);
+            color: #ECEFF1;
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.8s ease;
+        }
+
+        .presentation-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            max-width: 1100px;
+            max-height: 600px;
+            border-radius: 30px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+            display: flex;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: background-color 0.8s ease;
+        }
+
+        /* Cuarto de círculo en la esquina inferior izquierda */
+        .wheel-section {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 360px;
+            height: 360px;
+            pointer-events: none;
+            border-top-right-radius: 100%;
+            overflow: hidden;
+            border-top: 3px solid rgba(255,255,255,0.25);
+            border-right: 3px solid rgba(255,255,255,0.25);
+            box-shadow: 10px -10px 30px rgba(0,0,0,0.3);
+        }
+
+        .wheel-container {
+            position: absolute;
+            width: 720px;
+            height: 720px;
+            left: -360px;
+            top: 0px;
+        }
+
+        .wheel-img {
+            position: absolute;
+            width: 720px;
+            height: 720px;
+            object-fit: cover;
+            transform: rotate(0deg);
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: 360px 360px;
+            left: 0;
+            top: 0;
+        }
+
+        /* Contenido Centrado */
+        .content-section {
+            width: 100%;
+            height: 100%;
+            padding: 60px 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .slide-content {
+            transition: all 0.4s ease-in-out;
+            opacity: 1;
+            transform: translateX(0);
+            max-width: 650px;
+        }
+
+        .slide-content.animating {
+            opacity: 0;
+            transform: translateX(-40px);
+        }
+
+        .taller-title {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 36px;
+            color: var(--white);
+            margin-bottom: 16px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .taller-desc {
+            font-size: 18px;
+            color: #CFD8DC;
+            margin-bottom: 24px;
+            line-height: 1.7;
+        }
+
+        .taller-garantia {
+            font-size: 15px;
+            color: #FFD54F;
+            margin-bottom: 30px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-buy {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #ffffff;
+            color: #0D1619;
+            padding: 16px 36px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-buy:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255,255,255,0.3);
+        }
+
+        .nav-controls {
+            position: absolute;
+            bottom: 40px;
+            right: 50px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(13, 22, 25, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 18px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .nav-btn:hover {
+            background: var(--white);
+            color: #0D1619;
+            border-color: var(--white);
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body id="bodyBg">
+
+    <div class="presentation-container" id="containerCard">
+        <!-- Cuarto de círculo en la esquina inferior izquierda -->
+        <div class="wheel-section">
+            <div class="wheel-container">
+                <img src="rueda-talleres.png" alt="Rueda de Talleres Inspira" class="wheel-img" id="wheelImg">
+            </div>
+        </div>
+
+        <!-- Contenido Centrado -->
+        <div class="content-section">
+            <div class="slide-content" id="slideContent">
+                <h2 class="taller-title" id="tallerTitle">COHERENCIA</h2>
+                <p class="taller-desc" id="tallerDesc">Aprende a alinear lo que piensas, sientes y haces para vivir en armonía y sin contradicciones internas con el método Inspira.</p>
+                <div class="taller-garantia" id="tallerGarantia">
+                    <i class="fa-solid fa-shield-halved"></i> Garantía de satisfacción de 7 días
+                </div>
+                <a href="https://hotmart.com/es/marketplace/productos/pilar-coherencia/W93767528D" id="tallerBtn" target="_blank" class="btn-buy">
+                    <span>ACCEDER AL TALLER</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="nav-controls">
+                <button class="nav-btn" onclick="prevSlide()"><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="nav-btn" onclick="nextSlide()"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const talleres = [
+            { titulo: "COHERENCIA", desc: "Aprende a alinear lo que piensas, sientes y haces para vivir en armonía y sin contradicciones internas.", link: "https://hotmart.com/es/marketplace/productos/pilar-coherencia/W93767528D", bgColor: "#88B0C0", rotation: 0 },
+            { titulo: "CREENCIAS LIMITANTES", desc: "Identifica y desarraiga los patrones mentales inconscientes que te frenan y bloquean tu abundancia.", link: "https://hotmart.com/es/marketplace/productos/pilar-creencias-limitantes/E93776743Y", bgColor: "#90B8A8", rotation: -90 },
+            { titulo: "GRATITUD", desc: "Transforma tu perspectiva diaria y eleva tu vibración a través de un sistema estructurado de agradecimiento.", link: "https://hotmart.com/es/marketplace/productos/gratitud-en-accion/R93766070U", bgColor: "#7FA8BE", rotation: -180 },
+            { titulo: "PROCRASTINAR", desc: "Herramientas prácticas basadas en neurociencias para dejar de postergar tus metas y tomar acción masiva.", link: "https://hotmart.com/es/marketplace/productos/hagsxd-superando-la-procrastinacion-o079z/I93980125H", bgColor: "#80B3A8", rotation: -270 }
+        ];
+
+        let currentIndex = 0;
+        const wheelImg = document.getElementById('wheelImg');
+        const slideContent = document.getElementById('slideContent');
+        const tallerTitle = document.getElementById('tallerTitle');
+        const tallerDesc = document.getElementById('tallerDesc');
+        const tallerGarantia = document.getElementById('tallerGarantia');
+        const tallerBtn = document.getElementById('tallerBtn');
+        const containerCard = document.getElementById('containerCard');
+
+        function updateSlide() {
+            slideContent.classList.add('animating');
+            wheelImg.style.transform = `rotate(${talleres[currentIndex].rotation}deg)`;
+            containerCard.style.backgroundColor = talleres[currentIndex].bgColor;
+
+            setTimeout(() => {
+                tallerTitle.innerText = talleres[currentIndex].titulo;
+                tallerDesc.innerText = talleres[currentIndex].desc;
+                tallerGarantia.innerHTML = `<i class="fa-solid fa-shield-halved"></i> Garantía de satisfacción de 7 días`;
+                tallerBtn.href = talleres[currentIndex].link;
+                slideContent.classList.remove('animating');
+            }, 300);
+        }
+
+        function nextSlide() { currentIndex = (currentIndex + 1) % talleres.length; updateSlide(); }
+        function prevSlide() { currentIndex = (currentIndex - 1 + talleres.length) % talleres.length; updateSlide(); }
+    </script>
+</body>
+</html>
+
+
