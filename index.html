@@ -1,10 +1,18 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <link rel="icon" type="image/png" href="inspira icon.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inspira | Talleres</title>
+    <script>
+        (function () {
+            const esMobile = window.matchMedia("(max-width: 768px)").matches;
+            if (esMobile) {
+                window.location.replace("./mobile.html");
+            }
+        })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
@@ -250,8 +258,12 @@
 
         function nextSlide() { currentIndex = (currentIndex + 1) % talleres.length; updateSlide(); }
         function prevSlide() { currentIndex = (currentIndex - 1 + talleres.length) % talleres.length; updateSlide(); }
+
+        window.addEventListener("resize", () => {
+            if (window.matchMedia("(max-width: 768px)").matches) {
+                window.location.replace("./mobile.html");
+            }
+        });
     </script>
 </body>
 </html>
-
-
